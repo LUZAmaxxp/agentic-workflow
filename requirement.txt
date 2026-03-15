@@ -1,0 +1,6 @@
+flask
+yt-dlp
+openai-whisper
+ffmpeg-python
+torch
+numpy

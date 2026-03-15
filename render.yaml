@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: brainrot-video-api
+    runtime: python
+    region: frankfurt
+    plan: free
+    buildCommand: "apt-get install -y ffmpeg && pip install -r requirements.txt"
+    startCommand: "python main.py"
+    envVars:
+      - key: PORT
+        value: 8080
