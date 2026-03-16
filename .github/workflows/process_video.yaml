@@ -1,0 +1,56 @@
+name: Daily Brainrot Video Processor
+
+on:
+  workflow_dispatch:
+    inputs:
+      search_query:
+        description: "Podcast clip search query"
+        required: true
+      subway_surfer_url:
+        description: "Subway Surfer YouTube URL"
+        required: true
+      channel_1_token:
+        description: "YouTube Channel 1 OAuth Token"
+        required: true
+      channel_2_token:
+        description: "YouTube Channel 2 OAuth Token"
+        required: true
+      channel_1_niche:
+        description: "Channel 1 niche/style description"
+        required: true
+      channel_2_niche:
+        description: "Channel 2 niche/style description"
+        required: true
+
+jobs:
+  process_and_upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run video processor
+        env:
+          SEARCH_QUERY: ${{ inputs.search_query }}
+          SUBWAY_SURFER_URL: ${{ inputs.subway_surfer_url }}
+          CHANNEL_1_TOKEN: ${{ inputs.channel_1_token }}
+          CHANNEL_2_TOKEN: ${{ inputs.channel_2_token }}
+          CHANNEL_1_NICHE: ${{ inputs.channel_1_niche }}
+          CHANNEL_2_NICHE: ${{ inputs.channel_2_niche }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python main.py

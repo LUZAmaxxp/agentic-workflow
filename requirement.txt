@@ -1,6 +1,7 @@
-flask
+whisper
+ffmpeg-python
+numpy
 yt-dlp
 openai-whisper
-ffmpeg-python
 torch
-numpy
+requests
